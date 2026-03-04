@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Fraunces (display / headings) ── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ── General Sans (body) ── */
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.25rem;
+
+    /* ── Atelier Palette — Warm stone / charcoal editorial ── */
+    /* Background: warm off-white parchment */
+    --background: 0.975 0.006 60;
+    /* Foreground: deep charcoal */
+    --foreground: 0.18 0.012 50;
+
+    /* Card: slightly warm white */
+    --card: 0.985 0.004 55;
+    --card-foreground: 0.18 0.012 50;
+
+    /* Popover */
+    --popover: 0.985 0.004 55;
+    --popover-foreground: 0.18 0.012 50;
+
+    /* Primary: deep charcoal / near-black */
+    --primary: 0.2 0.012 45;
+    --primary-foreground: 0.975 0.006 60;
+
+    /* Secondary: warm stone / greige */
+    --secondary: 0.92 0.016 60;
+    --secondary-foreground: 0.25 0.012 50;
+
+    /* Muted: soft parchment */
+    --muted: 0.94 0.012 58;
+    --muted-foreground: 0.52 0.02 55;
+
+    /* Accent: warm sand / ecru */
+    --accent: 0.88 0.025 75;
+    --accent-foreground: 0.2 0.012 45;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Borders: barely-there warm gray */
+    --border: 0.88 0.012 58;
+    --input: 0.88 0.012 58;
+    --ring: 0.52 0.02 55;
+
+    /* Charts */
+    --chart-1: 0.65 0.08 60;
+    --chart-2: 0.55 0.12 180;
+    --chart-3: 0.45 0.08 230;
+    --chart-4: 0.75 0.14 85;
+    --chart-5: 0.7 0.16 70;
+
+    /* Sidebar */
+    --sidebar: 0.975 0.006 60;
+    --sidebar-foreground: 0.18 0.012 50;
+    --sidebar-primary: 0.2 0.012 45;
+    --sidebar-primary-foreground: 0.975 0.006 60;
+    --sidebar-accent: 0.92 0.016 60;
+    --sidebar-accent-foreground: 0.25 0.012 50;
+    --sidebar-border: 0.88 0.012 58;
+    --sidebar-ring: 0.52 0.02 55;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: "Fraunces", Georgia, serif;
+  }
+
+  .tracking-editorial {
+    letter-spacing: 0.18em;
+  }
+
+  .tracking-wide-editorial {
+    letter-spacing: 0.28em;
+  }
+
+  /* Subtle grain texture overlay */
+  .grain-overlay::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* Product image hover scale */
+  .product-img-wrap img {
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  .product-img-wrap:hover img {
+    transform: scale(1.04);
+  }
+}
